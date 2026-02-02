@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>Satu Soalan Penting 🤨</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #ffe6f0, #ffffff);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 450px;
+    position: relative;
+    height: 500px;
+  }
+
+  h1 { color: #ff4d6d; }
+
+  button {
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    position: absolute;
+    transition: all 0.2s ease;
+  }
+
+  #yes { 
+    background: #ff4d6d; 
+    color: white; 
+    left: 50%; 
+    top: 350px; 
+    transform: translate(-50%, 0) scale(1);
+    transform-origin: center;
+    z-index: 2;
+  }
+
+  #no { 
+    background: #e0e0e0; 
+    color: #555; 
+    left: 200px; 
+    top: 350px;
+    z-index: 2;
+  }
+
+  /* Message overlay */
+  #answer {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    font-size: 18px;
+    z-index: 10;
+    max-width: 400px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Hi Ariff 👋</h1>
+  <p>Saya tahu kita ni pelik sikit. Selalu gaduh benda tak penting.</p>
+  <p>Kadang pasal makanan. Kadang pasal benda remeh. Kadang saya pun tak ingat kenapa gaduh.</p>
+  <p>Tapi peliknya… lepas gaduh, awak tetap orang pertama yang saya nak cerita semua benda.</p>
+  <h2>So… Ariff nak tak gaduh dengan saya seumur hidup? Jom kahwin wak? 💍</h2>
+
+  <button id="yes">YA ❤️</button>
+  <button id="no">TAK 🙃</button>
+
+  <div id="answer"></div>
+</div>
+
+<!-- Confetti library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.querySelector(".card");
+const answer = document.getElementById("answer");
+
+// "TAK" button runs away
+noBtn.addEventListener("mouseenter", () => {
+  const maxX = card.clientWidth - noBtn.offsetWidth;
+  const maxY = card.clientHeight - noBtn.offsetHeight;
+
+  const randX = Math.floor(Math.random() * maxX);
+  const randY = Math.floor(Math.random() * maxY);
+
+  noBtn.style.left = randX + "px";
+  noBtn.style.top = randY + "px";
+
+  // "YA" button grows
+  let currentScale = parseFloat(yesBtn.getAttribute("data-scale") || "1");
+  currentScale += 0.1;
+  yesBtn.style.transform = `translate(-50%, 0) scale(${currentScale})`;
+  yesBtn.setAttribute("data-scale", currentScale);
+});
+
+// "YA" button click shows message + confetti
+yesBtn.addEventListener("click", () => {
+  answer.style.display = "block";
+  answer.innerHTML = `
+    <p>
+      Alhamdulillah 😭❤️<br>
+      Ok dah deal. Tak boleh cancel dah.<br><br>
+      Saya mungkin tak sempurna,<br>
+      tapi saya nak jadi isteri yang paling baik untuk awak<br>
+      setiap hari.</b>
+    </p>`;
+
+  // Confetti animation
+  confetti({
+    particleCount: 150,
+    spread: 70,
+    origin: { y: 0.6 },
+    colors: ['#ff4d6d', '#ff99c8', '#ffe6f0', '#ffffff']
+  });
+});
+</script>
+
+</body>
+</html>
